@@ -1,6 +1,6 @@
 [build]
   base = "web"
-  command = "npm run build"
+  command = "npx vite build"  # type checks run in GitHub CI
   publish = "dist"
 
 [build.environment]
