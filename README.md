@@ -4,7 +4,7 @@
 
 Job scams are rising fast: fake recruiters on WhatsApp and Telegram, "remote project" task scams, offer letters that ask for a fee, and look-alike domains of well-known employers. Sherlock gives you a quick, calm second opinion before you reply, pay or share anything.
 
-**Live:** https://mariyampangarkar19.github.io/sherlock/
+**Live:** https://sherlock-job-scam-checker.netlify.app
 
 ## What it does
 
@@ -27,7 +27,7 @@ Rules know the difference between "pay the visa fee" and "we cover your visa fee
 
 ## Stack
 
-Vite, React 19, TypeScript, Tailwind CSS v4, Vitest. Browser-only, no backend, no API keys. Deployed to GitHub Pages.
+Vite, React 19, TypeScript, Tailwind CSS v4, Vitest. Browser-only, no backend, no API keys. Hosted on Netlify (builds from `netlify.toml`); a GitHub Pages workflow is included as a backup.
 
 ## Run it locally
 

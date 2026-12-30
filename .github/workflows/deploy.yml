@@ -1,10 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Every merge to main goes live. Needs Pages switched on once:
-# Settings > Pages > Source: GitHub Actions. Can also be run by hand.
+# Backup host. The live site is on Netlify. To use Pages instead, switch it
+# on once (Settings > Pages > Source: GitHub Actions) and run this by hand.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
