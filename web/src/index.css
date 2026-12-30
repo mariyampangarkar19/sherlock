@@ -1,0 +1,81 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import 'tailwindcss';
+
+/*
+  "Case file" theme: a lamp-lit detective's desk. Ink-dark page, parchment
+  case cards, brass accents, and verdicts pressed on like rubber stamps.
+*/
+@theme {
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --color-desk: #16120e;
+  --color-desk-2: #211a14;
+  --color-paper: #f4ecdb;
+  --color-paper-2: #e9dec6;
+  --color-ink: #2a211a;
+  --color-faded: #75685a;
+  --color-brass: #d9a441;
+  --color-brass-deep: #a8761f;
+  --color-scam: #a4262c;
+  --color-likely: #c2541c;
+  --color-unclear: #b8860b;
+  --color-real: #2f6b4f;
+  --color-line: #d8cbb0;
+}
+
+html {
+  background: var(--color-desk);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-paper);
+  font-family: var(--font-serif);
+  background:
+    radial-gradient(1100px 620px at 50% -120px, #4a3722 0%, transparent 70%),
+    radial-gradient(600px 400px at 90% 110%, #2b1f15 0%, transparent 70%),
+    var(--color-desk);
+  background-attachment: fixed;
+}
+
+.paper {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgb(120 96 60 / 0.07) 31px 32px),
+    linear-gradient(180deg, var(--color-paper), var(--color-paper-2));
+  color: var(--color-ink);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 18px 40px -18px rgb(0 0 0 / 0.7);
+}
+
+.stamp {
+  border: 4px double currentColor;
+  transform: rotate(-4deg);
+  letter-spacing: 0.12em;
+  mix-blend-mode: multiply;
+}
+
+.field {
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  color: var(--color-ink);
+}
+.field:focus {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 0.45s ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
