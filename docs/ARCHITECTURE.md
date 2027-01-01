@@ -29,6 +29,19 @@ components/Report.tsx renders it
 - **Look-alike detection.** Known employers map to their real domains. A host that borrows the name (exact word, prefix, one-letter typo, or "rn" for "m") but isn't on a real domain is flagged.
 - **No backend.** No server, no keys, no cost, and nobody's private messages stored anywhere.
 
+## Measuring it
+
+`web/src/lib/evalset.ts` holds 24 labelled messages (12 scams, 12 genuine), written from public scam warnings and ordinary recruiter emails. `npm test` prints precision and recall, and fails if a scam slips through or a genuine message is called a scam. Current: precision 1.00, recall 1.00, 9 of 12 genuine messages marked "Looks real" (the rest "Verify first").
+
+Treat those numbers with care: the set is small and was written alongside the rules, so it shows the rules do what they claim, not how they do on messages nobody has seen. Stage 5 replaces it with anonymised real messages.
+
+## Known limits
+
+- Pattern matching only: a scam written in unusual wording, another language, or as a screenshot gets through.
+- The look-alike list covers about 20 employers.
+- Good signs can be faked (scammers also mention Teams). They never outweigh a red flag, but a clean result is not proof.
+- Nothing is checked live: domain age, careers pages and scam reports are links for the person to open.
+
 ## Roadmap
 
 1. **Stage 1 (this version):** rules engine, domain checks, verdict, advice, three demos, field guide.

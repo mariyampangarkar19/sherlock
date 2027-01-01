@@ -6,7 +6,7 @@ import { Lens } from '../components/Lens'
 import { advise } from '../lib/advice'
 import { investigate, type CaseFile } from '../lib/investigate'
 
-const EMPTY: CaseFile = { message: '', channel: 'email', market: 'uae', company: '', sender: '', theyApplied: false }
+const EMPTY: CaseFile = { message: '', channel: 'other', market: 'uae', company: '', sender: '', theyApplied: false }
 
 export function App() {
   const [file, setFile] = useState<CaseFile>(EMPTY)
