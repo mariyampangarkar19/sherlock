@@ -203,8 +203,12 @@ function channelClues(file: CaseFile, evidence: Evidence): Clue[] {
 
 const SEVERITY_ORDER: Severity[] = ['critical', 'strong', 'weak', 'green']
 
+/** Longer pastes are cut here: enough for any offer letter, and it keeps
+ * every check fast on a phone. */
+export const MAX_CHARS = 20_000
+
 export function investigate(file: CaseFile): Finding {
-  const text = [file.message, file.sender ?? ''].join('\n')
+  const text = [file.message.slice(0, MAX_CHARS), (file.sender ?? '').slice(0, 200)].join('\n')
   const evidence = extractEvidence(text)
 
   // Keep the first clue per id.

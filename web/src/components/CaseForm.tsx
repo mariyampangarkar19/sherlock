@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { EXAMPLES } from '../lib/examples'
-import type { CaseFile, Channel, Market } from '../lib/investigate'
+import { MAX_CHARS, type CaseFile, type Channel, type Market } from '../lib/investigate'
 
 const CHANNELS: [Channel, string][] = [
   ['email', 'Email'],
@@ -9,7 +9,7 @@ const CHANNELS: [Channel, string][] = [
   ['telegram', 'Telegram'],
   ['sms', 'Text message'],
   ['jobboard', 'Job board'],
-  ['other', 'Somewhere else'],
+  ['other', 'Not sure / somewhere else'],
 ]
 
 const MARKETS: [Market, string][] = [
@@ -61,6 +61,11 @@ export function CaseForm({ file, onChange, onSubmit, onExample, onClear }: Props
             onChange={(e) => set('message', e.target.value)}
           />
         </label>
+        {file.message.length > MAX_CHARS && (
+          <p className="mt-1 font-mono text-xs text-likely" role="status">
+            That’s a long one. Only the first {MAX_CHARS.toLocaleString()} characters are checked, so paste the part with the offer and the sender.
+          </p>
+        )}
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block">

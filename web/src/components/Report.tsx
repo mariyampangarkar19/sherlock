@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Advice, Step } from '../lib/advice'
 import type { CaseFile, Clue, Finding, Verdict } from '../lib/investigate'
 import type { Severity } from '../lib/rules'
@@ -61,6 +61,31 @@ function ClueItem({ clue }: { clue: Clue }) {
   )
 }
 
+function summaryText(file: CaseFile, finding: Finding, label: string): string {
+  const red = finding.clues.filter((c) => c.severity !== 'green').map((c) => `- ${c.title}`)
+  return [
+    `Sherlock says: ${label}${file.company ? ` (${file.company})` : ''}`,
+    finding.summary,
+    ...(red.length ? ['Red flags:', ...red] : []),
+    'Check yours: https://sherlock-job-scam-checker.netlify.app',
+  ].join('\n')
+}
+
+function CopyButton({ text, idle, done }: { text: string; idle: string; done: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      className="font-mono text-xs tracking-wider text-brass-deep uppercase underline underline-offset-2"
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(() => setCopied(true))
+      }}
+    >
+      {copied ? done : idle}
+    </button>
+  )
+}
+
 function SafeReply({ text }: { text: string }) {
   const [copied, setCopied] = useState(false)
   return (
@@ -87,12 +112,19 @@ interface Props {
 
 export function Report({ file, finding, advice }: Props) {
   const v = VERDICT[finding.verdict]
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // Move focus to the verdict so keyboard and screen-reader users land on
+  // the answer, not back at the top of the form.
+  useEffect(() => headingRef.current?.focus({ preventScroll: true }), [])
   const red = finding.clues.filter((c) => c.severity !== 'green')
   const green = finding.clues.filter((c) => c.severity === 'green')
 
   return (
     <div className="mt-10 space-y-5">
-      <section className="paper reveal relative overflow-hidden rounded-xl p-6 sm:p-8">
+      <section className="paper reveal relative overflow-hidden rounded-xl p-6 sm:p-8" aria-live="polite">
+        <h2 ref={headingRef} tabIndex={-1} className="sr-only">
+          Sherlock’s verdict: {v.label}
+        </h2>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
           <div className={`stamp shrink-0 self-start rounded-md px-5 py-3 text-center font-mono text-2xl font-semibold uppercase sm:text-3xl ${v.color}`}>
             {v.label}
@@ -105,6 +137,9 @@ export function Report({ file, finding, advice }: Props) {
             <p className="mt-3 font-mono text-xs text-faded">
               {finding.counts.critical} deal-breaker · {finding.counts.strong} strong · {finding.counts.weak} small · {finding.counts.green} good sign
             </p>
+            <div className="mt-3">
+              <CopyButton text={summaryText(file, finding, v.label)} idle="Copy verdict to warn a friend" done="Copied" />
+            </div>
           </div>
         </div>
       </section>

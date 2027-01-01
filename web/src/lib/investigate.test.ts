@@ -118,3 +118,19 @@ describe('verify steps', () => {
     expect(advise(task, investigate(task)).verify.map((s) => s.text).join(' ')).not.toMatch(/t\.me was registered/)
   })
 })
+
+describe('safety', () => {
+  it('stays fast on hostile input', () => {
+    const inputs = ['x.'.repeat(10000), '+9'.repeat(5000) + '1'.repeat(5000), 'a@'.repeat(10000), '1,'.repeat(10000), 'pay the fee '.repeat(2000)]
+    for (const message of inputs) {
+      const t = performance.now()
+      investigate({ message })
+      expect(performance.now() - t).toBeLessThan(300)
+    }
+  })
+
+  it('caps very long pastes', () => {
+    const f = investigate({ message: 'hello '.repeat(10000) + ' pay the registration fee now' })
+    expect(f.clues.map((c) => c.id)).not.toContain('pay-to-work')
+  })
+})

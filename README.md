@@ -55,7 +55,7 @@ web/src/components/ the page: case form, report, field guide
 docs/               architecture and roadmap
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit and what comes next.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit and what comes next, and [docs/REVIEW-2027-01.md](docs/REVIEW-2027-01.md) for the latest security, product and engineering review.
 
 ## Disclaimer
 
