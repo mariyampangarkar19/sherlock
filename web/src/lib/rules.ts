@@ -27,6 +27,8 @@ export interface Rule {
 
 const EMPLOYER_PAYS =
   /\b(?:we|company|employer|they|sponsor)\b.{0,25}\b(?:pay|pays|cover|covers|bear|bears|sponsor|sponsors|provide|provides|reimburse)\b|\bno (?:fees?|charges?|cost|deposit)\b|\bnever\b|\bfree of (?:charge|cost)\b|\bcovered by\b|\bat no cost\b|\bpaid by (?:the )?(?:company|employer)\b/i
+/** ID documents are normal once an offer is signed, through an official portal. */
+const AFTER_OFFER = /\b(?:signed|accepted) (?:the |your )?offer\b|\bonboarding portal\b|\bhr portal\b/i
 const SAFETY_NOTICE = /\b(?:never|will not|won't|do not|don't|dont|not)\b.{0,30}\b(?:ask|share|request|give)/i
 
 export const RULES: Rule[] = [
@@ -90,7 +92,7 @@ export const RULES: Rule[] = [
       /\b(?:otp|verification code)\b.{0,30}\b(?:you (?:will )?receive|sent to your)\b/i,
       /\b(?:send|share|upload|provide)\b.{0,40}\b(?:passport|emirates id|aadhaar|aadhar|pan card|national id)\b/i,
     ],
-    unless: [SAFETY_NOTICE],
+    unless: [SAFETY_NOTICE, AFTER_OFFER],
   },
   {
     id: 'no-interview',
@@ -117,7 +119,10 @@ export const RULES: Rule[] = [
     severity: 'strong',
     title: 'Asks you to reply with a keyword',
     why: 'Messages that ask you to reply YES, CONFIRM or INTERESTED are checking that your number is live so they can work on you.',
-    patterns: [/\breply\b.{0,20}["“']?(?:yes|confirm|interested|1|ok)\b/i, /\b(?:type|send)\s+["“']?(?:confirm|yes|interested)["”']?\b/i],
+    // Case-sensitive on purpose: scam scripts shout the keyword ("reply
+    // CONFIRM"), while a real recruiter's "reply to let me know if 3pm is ok"
+    // should not count.
+    patterns: [/\b[Rr]eply\b.{0,20}["“']?\b(?:YES|CONFIRM|INTERESTED)\b/, /\b(?:[Tt]ype|[Ss]end)\s+["“']?(?:CONFIRM|YES|INTERESTED)\b/],
   },
   {
     id: 'too-good',
@@ -159,7 +164,8 @@ export const RULES: Rule[] = [
     title: 'Pressure to act fast or keep quiet',
     why: 'Short deadlines and secrecy stop you from checking with anyone. Real offers give you time.',
     patterns: [
-      /\b(?:within|in the next)\s+\d+\s*(?:hours?|hrs?|minutes?|mins?)\b/i,
+      // Tight deadlines only: "within 2 hours", not "complete the test within 72 hours".
+      /\b(?:within|in the next)\s+(?:[1-9]|1\d|2[0-4])\s*(?:hours?|hrs?)\b|\b(?:within|in the next)\s+\d+\s*(?:minutes?|mins?)\b/i,
       /\b(?:limited|few) (?:slots?|seats?|positions?)\b.{0,20}\b(?:left|remaining|available)\b/i,
       /\b(?:act now|today only|last chance)\b/i,
       /\b(?:do not|don't|dont)\s+(?:tell|share this with|inform)\b/i,
@@ -169,13 +175,13 @@ export const RULES: Rule[] = [
   {
     id: 'unsolicited',
     severity: 'strong',
-    title: 'Out-of-the-blue offer you never applied for',
-    why: 'Being "selected" from a resume you never sent, or found "on a job portal" by someone you have never heard of, is how mass scam messages open.',
+    title: 'Picked from a resume you never sent',
+    why: 'Being "selected" or "shortlisted" straight from a profile or portal, before anyone has spoken to you, is how mass scam messages open.',
     patterns: [
-      /\b(?:we|i) (?:found|got|came across|saw) your (?:profile|resume|cv|number|contact)\b/i,
-      /\byour (?:profile|resume|cv) (?:was|has been) (?:selected|shortlisted|recommended)\b/i,
-      /\b(?:congratulations|congrats)\b.{0,60}\b(?:selected|chosen|shortlisted)\b/i,
+      /\byour (?:profile|resume|cv|number) (?:was|has been) (?:selected|shortlisted|recommended|chosen)\b/i,
+      /\b(?:found|got|saw) your (?:profile|resume|cv|number)\b.{0,60}\b(?:selected|shortlisted|chosen)\b/i,
     ],
+    unless: [/\b(?:next round|interview|screening call|hiring manager)\b/i],
   },
 
   // ---------- weak ----------
@@ -185,6 +191,13 @@ export const RULES: Rule[] = [
     title: 'Generic greeting',
     why: '"Dear candidate" or "Dear applicant" suggests the same message went to thousands of people.',
     patterns: [/\bdear\s+(?:candidate|applicant|job seeker|sir\/madam|sir or madam|friend|user)\b/i],
+  },
+  {
+    id: 'cold-approach',
+    severity: 'weak',
+    title: 'They found you, not the other way round',
+    why: 'Real recruiters do reach out on LinkedIn, so this alone is fine. Just check that the person really works where they say and the role is on the company’s own site.',
+    patterns: [/\b(?:we|i) (?:found|got|came across|saw|noticed) your (?:profile|resume|cv|number|contact)\b/i],
   },
   {
     id: 'urgent-words',

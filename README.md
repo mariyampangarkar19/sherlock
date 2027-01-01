@@ -23,6 +23,8 @@ Job scams are rising fast: fake recruiters on WhatsApp and Telegram, "remote pro
 | Small clue | "Dear candidate", "urgent", cheap domain, short link | adds up |
 | Good sign | you applied first, interview on Teams/Zoom/HireVue, ATS link, sender domain matches the company | supports **Looks real** |
 
+A labelled set of 24 scam and genuine messages runs with the tests and reports precision and recall (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#measuring-it)).
+
 Rules know the difference between "pay the visa fee" and "we cover your visa fees", or "share the OTP" and "we will never ask for your OTP".
 
 ## Stack
